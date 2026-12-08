@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fuelmorsel: Plant Protein Bars</title>
+<meta name="description" content="Five bold flavours of plant protein bar. Pressed, not baked.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Inter:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a1f;--cream:#f0e8e0;--flav:#ab9ac4;--w:calc(100vw/1440)}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Archivo Black',Inter,sans-serif;font-weight:400;text-transform:uppercase;line-height:.93}
+#gl{position:fixed;inset:0;z-index:2;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:18px 3vw;font-weight:800;letter-spacing:.05em}
+nav div{display:flex;gap:14px;background:#fff9;padding:8px 14px;border-radius:99px;font-size:13px;letter-spacing:0}nav a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:#fff;border-radius:99px;padding:10px 18px}
+#flavors{height:100svh;min-height:520px;background:var(--flav);transition:background .5s;position:relative;touch-action:pan-y;cursor:grab}
+#title{position:absolute;bottom:9%;width:100%;text-align:center;z-index:60;font-size:clamp(32px,6.5vw,92px);padding:0 12px}
+#count{position:absolute;right:3vw;top:80px;font:clamp(48px,11vw,180px) 'Archivo Black';color:transparent;-webkit-text-stroke:1.5px #fff}
+.ctl{position:absolute;bottom:2.5%;left:50%;translate:-50%;display:flex;gap:10px;z-index:60}
+#inside{height:400vh;background:var(--flav)}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#num{position:absolute;inset:0;display:grid;place-items:center;font:min(50vh,60vw) 'Archivo Black';color:transparent;-webkit-text-stroke:1.5px #fff}
+#slot{position:absolute;left:50%;top:50%;translate:-50% -50%;height:62vh;width:30vh}
+#front{position:fixed;inset:0;z-index:3;pointer-events:none;color:var(--cream)}
+#head{position:absolute;left:3vw;top:14vh;font-size:clamp(34px,6vw,84px)}
+#cap{position:absolute;right:3vw;bottom:8vh;font:14px/1.6 'DM Mono',monospace;text-align:right;white-space:pre-line}
+#shop{padding:96px 3vw 70px}h2{font-size:clamp(44px,6.5vw,94px)}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(18*var(--w));margin-top:28px}
+.card{border-radius:20px;height:max(330px,calc(390*var(--w)));position:relative;color:#fbf7f2;text-align:center;padding-top:20px;transition:transform .15s}
+.card h3{font-size:max(18px,calc(26*var(--w)))}.card img{position:absolute;left:50%;top:27%;height:65%;translate:-50%}
+.card button{position:absolute;right:12px;bottom:12px;width:42px;height:42px;padding:0;background:var(--ink);color:#fff;border:2px solid #fff}
+#range{background:#191a1e;color:var(--cream);padding:100px 4vw;min-height:100svh;text-align:center}
+.r{font-family:Inter;font-weight:900}
+#slots,#thumbs{display:flex;justify-content:center;gap:3vw;margin-top:34px;flex-wrap:wrap}
+#slots button{width:min(170px,27vw);height:240px;border-radius:20px;background:#ffffff12;color:var(--cream);font-size:30px;padding:0}#slots img{height:200px;max-width:100%;object-fit:contain}
+#thumbs button{width:106px;border-radius:14px;padding:10px 4px;font-size:11px;font-weight:800}#thumbs img{height:76px;display:block;margin:0 auto 6px}
+#buy{margin-top:34px;background:var(--cream);color:var(--ink);font-weight:700;padding:16px 34px}#buy:disabled{opacity:.4}
+.card img{height:56%}.card .now{position:absolute;left:12px;bottom:12px;width:auto;border:0;background:var(--cream);color:var(--ink);padding:0 14px;font-weight:700;font-size:13px}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100%);border:0;padding:22px;background:var(--cream);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#191a1ecc}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.top h2{font-size:30px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-radius:18px;padding:12px;margin-bottom:10px;color:var(--ink)}
+.line .pics{display:flex;justify-content:center}.line img{height:76px;max-width:100%;object-fit:contain;min-width:0}.line b{display:block;font:15px 'Archivo Black';text-transform:uppercase}.line small,.sum{font-family:'DM Mono',monospace}
+.line button{padding:5px 11px;margin:6px 4px 0 0;font-size:13px}.sum{display:flex;justify-content:space-between;font-size:18px;margin:18px 0}
+.wide{width:100%;margin-top:8px;padding:15px;font-weight:700;border:1.5px solid var(--ink);background:transparent}.dark{background:var(--ink);color:var(--cream)}
+#pay{border:0;padding:0}#pay legend{font:15px 'Archivo Black';text-transform:uppercase;margin-bottom:8px}
+#pay label{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:700}
+#pay label:has(:checked){border-color:var(--ink)}#pay input{accent-color:var(--ink)}#pay small{display:block;font:12px 'DM Mono',monospace;opacity:.7}
+#msg:not(:empty){background:#8fa8a3;border-radius:14px;padding:14px;margin-bottom:12px;font-weight:700}
+.f{display:block;font-weight:700;font-size:13px;margin-bottom:10px}.f input,.f textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;border:2px solid transparent;border-radius:14px;background:#fff;font:16px Inter,sans-serif;color:var(--ink)}
+.f :focus{border-color:var(--ink)}
+#brand{position:absolute;top:18px;left:3vw;z-index:51;font-weight:800;letter-spacing:.05em;color:var(--ink);display:flex;align-items:center;gap:10px;padding:2px 0}.brand-copy{display:flex;flex-direction:column;line-height:1;gap:4px}.brand-copy strong{font-size:14px;letter-spacing:.08em}.brand-copy small{font:9px "DM Mono",monospace;letter-spacing:.22em;opacity:.7}#open{box-shadow:0 4px 16px #0003}
+:focus-visible{outline-color:#8fa8a3!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:819px){#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 68vw;max-width:300px;scroll-snap-align:center;height:400px}nav div{position:fixed;bottom:14px;left:50%;translate:-50%}#slot{height:44vh;width:22vh}#cap{left:0;right:0;text-align:center;bottom:90px}.ctl{bottom:70px}#title{bottom:130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#1c1a1f"/><path d="M20 7 10.500 20h6.500L15.500 29 25.500 15.500h-7Z" fill="#f0e8e0"/></svg><span class="brand-copy"><strong>FUELMORSEL</strong></span></div>
+<dialog id="bag" aria-label="Your cart"><div class="top"><h2>Your cart</h2><button id="close" aria-label="Close cart">×</button></div><p id="msg" role="status"></p><div id="cartview"><div id="lines"></div><div class="sum"><span>Total</span><span id="total"></span></div><button class="wide dark" id="checkout">Buy all</button><button class="wide" id="more">Add more bars</button></div><form id="form" hidden><label class="f">Full name<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
+<label class="f">Mobile number<input name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10" title="10-digit mobile number"></label>
+<label class="f">Address<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+<label class="f">Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" maxlength="6" title="6-digit pincode"></label><fieldset id="pay"><legend>Payment method</legend><label><input type="radio" name="pay" value="UPI" checked><span>UPI<small>Google Pay, PhonePe, Paytm</small></span></label><label><input type="radio" name="pay" value="Cash on delivery"><span>Cash on delivery<small>Pay when your bars arrive</small></span></label><label><input type="radio" name="pay" value="Credit or debit card"><span>Credit or debit card<small>Visa, Mastercard, RuPay</small></span></label><label><input type="radio" name="pay" value="Net banking"><span>Net banking<small>All major banks</small></span></label></fieldset><div class="sum"><span>To pay</span><span id="due"></span></div><button class="wide dark">Place order</button><button class="wide" type="button" id="back">Back to cart</button></form><p><small>Demo store: your details are not saved or sent, and no money is charged.</small></p></dialog>
+<nav><span></span><div><a href="#flavors">Flavors</a><a href="#inside">Inside</a><a href="#shop">Shop</a><a href="#range">Range</a></div><button id="open" aria-label="Open cart">Cart <b id="cart">0</b></button></nav>
+<section id="flavors"><div id="count">02</div><h1 id="title" aria-live="polite">Berry Oat</h1><div class="ctl"><button id="prev" aria-label="Previous flavour">←</button><button id="auto">Pause</button><button id="next" aria-label="Next flavour">→</button></div></section>
+<section id="inside"><div class="pin"><div id="num">01</div><div id="slot"></div></div></section>
+<div id="front"><h2 id="head"></h2><p id="cap"></p></div>
+<section id="shop"><h2>Grab<br>a bag</h2><p>Five bold flavours. Same real ingredients.</p><div id="cards"></div></section>
+<section id="range"><h2>Build your<br>3 pack &amp;<br>save <span class="r">₹</span>48</h2><div id="slots"></div><div id="thumbs"></div><button id="buy"></button></section>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const ONE=149,PACK=399; // rupees: single bar, 3 pack
+const LABEL={y:.065,h:.215}; // area repainted to hide the name printed on the art
+const F=[['Peanut Cocoa',98,403,'#b79474','Peanuts, oats, dates, cocoa, pea protein, sea salt.'],['Berry Oat',620,402,'#ab9ac4','Oats, blueberries, raspberries, dates, pea protein, almonds.'],['Salted Caramel',1137,402,'#d1ad6c','Dates, cashews, oats, pea protein, sea salt, vanilla.'],['Mint Chip',1661,402,'#94bdb4','Oats, dark chocolate, almonds, pea protein, peppermint oil.'],['Strawberry',2184,403,'#d396a7','Oats, strawberries, dates, cashews, pea protein, lemon.']];
+const URL_='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261116_132032_30242d8c-5062-4d60-8a3d-238f0a2ff788.png&w=2200&q=85';
+const $=s=>document.querySelector(s),clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,mod=n=>((n%5)+5)%5;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,BH=857/411,CW=450,CH=Math.round(CW*BH);
+const img=new Image();img.crossOrigin='anonymous';img.src=URL_;
+try{await img.decode()}catch{$('#title').textContent='Images did not load. Check your connection.';throw 0}
+await document.fonts.load('40px "Archivo Black"').catch(()=>{});
+
+// removes only the first printed line under the top seal, then sets our name in its place and colour
+function relabel(g){const y0=Math.round(CH*.075),H=Math.round(CH*.23),L=Math.round(CW*.1),Rt=Math.round(CW*.9),d=g.getImageData(0,y0,CW,H).data;
+ const at=(x,y)=>[...d.slice((y*CW+x)*4,(y*CW+x)*4+3)],far=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+ let top=-1,end=-1,gap=0,most=0,ink=[255,255,255];
+ for(let y=0;y<H;y++){const bg=at(L,y);let n=0;
+  for(let x=L+8;x<Rt-8;x++){const c=at(x,y),v=far(c,bg);if(v>80){n++;if(v>most){most=v;ink=c}}}
+  if(n>CW*.03){if(top<0)top=y;end=y;gap=0}else if(top>=0&&++gap>4){if(end-top>CH*.025)break;top=-1;gap=0}}
+ const found=top>=0&&end-top<CH*.12,a=found?y0+top-4:Math.round(CH*.1),b0=found?y0+end+5:Math.round(CH*.17);
+ // Extend the packet label area to fit STRIDE as a smaller sub-name.
+ // Clear the old upper label and create a matching-colour area down to the packet centre.
+ const brandY=CH*.23, patchEnd=brandY+3; // slightly extend the label background for the lower name position
+ for(let y=a;y<patchEnd;y++){const row=Math.max(0,Math.min(H-1,Math.round((b0-y0))),),gr=g.createLinearGradient(L,0,Rt,0);
+  gr.addColorStop(0,`rgb(${at(L,row)})`);gr.addColorStop(1,`rgb(${at(Rt,row)})`);g.fillStyle=gr;g.fillRect(L,y,Rt-L,1)}
+ g.textAlign='center';g.fillStyle=`rgb(${ink})`;
+ const mainSize=46;
+ g.font=`${mainSize}px "Archivo Black"`;g.fillText('FUELMORSEL',CW/2,brandY-5,CW*.88)}
+function art(f,back){const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d'),k=img.naturalWidth/2688;
+ g.drawImage(img,(f[1]-4)*k,141*k,(f[2]+8)*k,857*k,0,0,CW,CH);g.textAlign='center';
+ const text=(t,y,s,col,font='"Archivo Black"')=>{g.fillStyle=col;g.font=`${s}px ${font}`;g.fillText(t,CW/2,CH*y,CW*.74)};
+ g.globalCompositeOperation='source-atop';
+ if(!back){relabel(g)}
+ else{g.fillStyle=f[3];g.fillRect(0,CH*.07,CW,CH*.86);text('FUELMORSEL',.15,40,'#1c1a1f');text(f[0].toUpperCase()+' · 50 G',.19,19,'#1c1a1f','monospace');
+  g.fillStyle='#ffffffeb';g.fillRect(CW*.15,CH*.215,CW*.7,CH*.36);text('NUTRITION',.255,26,'#1c1a1f');
+  ['Calories 210','Protein 12 g','Total fat 9 g','Carbohydrate 22 g','Fibre 6 g','Sugars 8 g','Salt 0.2 g'].forEach((r,i)=>text(r,.3+i*.038,18,'#1c1a1f','monospace'));
+  f[4].match(/.{1,30}(\s|$)/g).forEach((l,i)=>text(l,.64+i*.025,17,'#1c1a1f','monospace'));text('PRESSED, NOT BAKED',.885,19,'#1c1a1f','monospace')}
+ return c}
+const fronts=F.map(f=>art(f)),pics=fronts.map(c=>c.toDataURL());
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const T=F.map((f,i)=>[tex(fronts[i]),tex(art(f,true))]);
+
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-.6,.9,1.4);scene.add(key,new THREE.AmbientLight(0xffffff,.55));
+let vw,vh;function size(){vw=innerWidth;vh=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,vw<820?1.75:2));R.setSize(vw,vh);const D=1500;cam.aspect=vw/vh;cam.fov=2*Math.atan(vh/2/D)*180/Math.PI;cam.near=10;cam.far=6000;cam.position.z=D;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+function surface(back){const g=new THREE.PlaneGeometry(1,BH,30,64),p=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i<p.count;i++){const u=uv.getX(i),v=uv.getY(i),ex=Math.abs(2*u-1),ev=Math.min(v,1-v);let z;
+  if(ev<.062)z=.006+.006*Math.abs(Math.sin(u*Math.PI*34));else{const a=Math.max(0,1-ex**2.6)**.62;z=.012+.118*a*clamp((ev-.062)/.11)**.7+.004*Math.sin(23*u+31*v)*a}
+  p.setZ(i,back?-z:z);if(back)uv.setX(i,1-u)}
+ if(back){const x=g.index.array;for(let i=0;i<x.length;i+=3)[x[i],x[i+1]]=[x[i+1],x[i]]}
+ g.computeVertexNormals();return g}
+const geo=[surface(false),surface(true)];
+const bars=Array.from({length:11},()=>{const o=new THREE.Group();o.rotation.order='ZYX';geo.forEach(g=>o.add(new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({transparent:true,alphaTest:.5,roughness:.45,clearcoat:.5,clearcoatRoughness:.32,envMapIntensity:.42}))));scene.add(o);return o});
+function place(o,fi,s){o.visible=s.op>.01;o.position.set(s.x-vw/2,vh/2-s.y,s.z);o.scale.setScalar(s.h/BH);o.rotation.set(0,s.ry*Math.PI/180,-s.rz*Math.PI/180);
+ o.children.forEach((m,i)=>{m.material.map=T[fi][i];m.material.opacity=s.op})}
+
+let pos=calm?1:-2.6,target=1,from=pos,t0=performance.now(),dur=1700,last=t0,auto=!calm;
+function go(n){from=pos;target=n;t0=last=performance.now();dur=calm?1:650;const i=mod(n);
+ document.documentElement.style.setProperty('--flav',F[i][3]);$('#title').textContent=F[i][0];$('#count').textContent='0'+(i+1);
+ if(!calm)$('#title').animate([{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],{duration:500,easing:'ease-out'});
+ document.querySelectorAll('.card').forEach((c,j)=>c.querySelector('img').style.visibility=j===i?'hidden':'')}
+$('#next').onclick=()=>go(target+1);$('#prev').onclick=()=>go(target-1);
+$('#auto').textContent=auto?'Pause':'Play';$('#auto').onclick=e=>{auto=!auto;e.target.textContent=auto?'Pause':'Play';last=performance.now()};
+let sx=null;const hero=$('#flavors');
+hero.onpointerdown=e=>{if(!e.target.closest('button'))sx=e.clientX};
+hero.onpointerup=e=>{if(sx===null)return;const d=e.clientX-sx,tap=e.clientX-vw/2;sx=null;
+ const step=Math.abs(d)>6?-Math.sign(d)*Math.max(1,Math.round(Math.abs(d)/220)):Math.round(tap/(vw<820?vw*.4:vw*.16));if(step)go(target+step)};
+hero.onpointercancel=()=>sx=null;
+addEventListener('keydown',e=>{if(scrollY<vh/2){if(e.key==='ArrowRight')go(target+1);if(e.key==='ArrowLeft')go(target-1)}});
+
+const cart=new Map(),bag=$('#bag'); // key: flavour numbers, "1" or "1,2,3"
+const ids=k=>k.split(',').map(Number),cost=k=>ids(k).length>1?PACK:ONE,rs=n=>'₹'+n.toLocaleString('en-IN');
+function add(k,n=1){k=String(k);const q=(cart.get(k)||0)+n;q>0?cart.set(k,q):cart.delete(k);$('#msg').textContent='';show()}
+function show(){let total=0,count=0;
+ $('#lines').replaceChildren(...[...cart].map(([k,q])=>{const a=ids(k),name=a.length>1?'3 pack':F[a[0]][0],d=document.createElement('div');total+=q*cost(k);count+=q;
+  d.className='line';d.style.background=F[a[0]][3];
+  d.innerHTML=`<div class="pics">${a.map(i=>`<img src="${pics[i]}" alt="">`).join('')}</div><div><b>${name}</b><small>${a.length>1?a.map(i=>F[i][0]).join(', ')+'<br>':''}${rs(cost(k))} each</small><div><button aria-label="Remove one ${name}">−</button><span>${q}</span> <button aria-label="Add one ${name}">+</button><button>Buy only this</button></div></div><small>${rs(q*cost(k))}</small>`;
+  const [less,more,buy]=d.querySelectorAll('button');less.onclick=()=>add(k,-1);more.onclick=()=>add(k);buy.onclick=()=>order([k]);return d}));
+ if(!count)$('#lines').textContent='Your cart is empty. Add a bar to get started.';
+ $('#cart').textContent=count;$('#total').textContent=rs(total);$('#checkout').hidden=!count}
+let pending=[];
+function view(form){$('#form').hidden=!form;$('#cartview').hidden=form;bag.scrollTop=0}
+function order(keys){pending=keys;$('#msg').textContent='';$('#due').textContent=rs(keys.reduce((t,k)=>t+cart.get(k)*cost(k),0));view(true)}
+$('#back').onclick=()=>view(false);
+$('#form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),total=$('#due').textContent;pending.forEach(k=>cart.delete(k));show();view(false);
+ $('#msg').textContent=`Thank you, ${d.get('name').trim()}. Order placed (demo): ${total} by ${d.get('pay')}, delivering to pincode ${d.get('pin')}.`;e.target.reset()};
+$('#open').onclick=()=>{view(false);bag.showModal()};$('#close').onclick=()=>bag.close();
+$('#more').onclick=()=>{bag.close();$('#shop').scrollIntoView({behavior:'smooth'})};
+$('#checkout').onclick=()=>order([...cart.keys()]);
+F.forEach((f,i)=>{const c=document.createElement('div');c.className='card';c.style.background=f[3];c.innerHTML=`<h3>${f[0].replace(' ','<br>')}</h3><img src="${pics[i]}" alt="${f[0]} bar"><button class="now">Buy ₹${ONE}</button><button aria-label="Add one ${f[0]} bar to the cart">+</button>`;
+ const [now,plus]=c.querySelectorAll('button');plus.onclick=()=>add(i);now.onclick=()=>{add(i);order([String(i)]);bag.showModal()};
+ c.onpointermove=e=>{if(e.pointerType!=='mouse'||calm)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(1200px) translateY(-8px) rotateX(${-((e.clientY-r.top)/r.height-.5)*12}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg)`};
+ c.onpointerleave=()=>c.style.transform='';$('#cards').append(c)});
+let pack=[1,2,3];
+function draw(){$('#slots').replaceChildren(...[0,1,2].map(i=>{const b=document.createElement('button');b.innerHTML=i in pack?`<img src="${pics[pack[i]]}" alt="Remove ${F[pack[i]][0]}">`:'×';b.setAttribute('aria-label',i in pack?'Remove '+F[pack[i]][0]:'Empty slot');b.onclick=()=>{pack.splice(i,1);draw()};return b}));
+ $('#buy').disabled=pack.length<3;$('#buy').textContent=pack.length<3?`Pick ${3-pack.length} more`:`Buy 3 pack, ₹${PACK}`}
+F.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${pics[i]}" alt="">${f[0]}`;b.onclick=()=>{if(pack.length<3){pack.push(i);draw()}};$('#thumbs').append(b)});
+$('#buy').onclick=()=>{const k=String(pack);add(k);pack=[];draw();order([k]);bag.showModal()};draw();show();go(1);if(!calm){from=-2.6;pos=-2.6;dur=1700}
+
+const SLOT=[[0,0,430,0,0],[245,24,330,4,16],[452,44,312,8,26],[660,80,296,12,34],[860,118,280,15,40]];
+const STEP=[['Real food,<br>first','Oats, nuts, fruit.\nNothing you can\'t say.',0],['Pressed,<br>not baked','Real ingredients.\nClean energy.',180],['Wrapped<br>same day','Cold-pressed at dawn.\nSealed by noon.',360],['','12g plant protein.\nNo crash.',720]];
+let ry=0,shown='';
+function frame(now){requestAnimationFrame(frame);
+ const t=clamp((now-t0)/dur);pos=mix(from,target,1-(1-t)**4);
+ if(auto&&!bag.open&&now-last>3200&&scrollY<vh*.4&&sx===null)go(target+1);
+ const hr=hero.getBoundingClientRect(),ir=$('#inside').getBoundingClientRect(),sr=$('#shop').getBoundingClientRect();
+ const u=vw<820?Math.min(vw/560,vh/980):Math.min(vw/1440,vh/900);
+ const p1=clamp(1-ir.top/vh),p3=clamp((vh-sr.top)/(.7*vh)),p=clamp(-ir.top/(ir.height-vh)),step=Math.min(3,Math.floor(p*4)),fi=mod(target);
+ ry+=(STEP[step][2]-ry)*(calm?1:.08);
+ const id=step+'-'+fi;if(id!==shown){shown=id;$('#head').innerHTML=STEP[step][0]||F[fi][0].replace(' ','<br>');$('#cap').textContent=STEP[step][1];$('#num').textContent='0'+(step+1)}
+ const fr=$('#front');fr.style.visibility=ir.top<vh&&ir.bottom>0?'visible':'hidden';fr.style.transform=`translateY(${ir.top>0?ir.top:Math.min(0,ir.bottom-vh)}px)`;
+ const base=Math.floor(pos)-5;
+ bars.forEach((o,n)=>{const j=base+n,k=j-pos,a=Math.min(4,Math.abs(k)),l=Math.min(3,Math.floor(a)),q=a-l,v=SLOT[l].map((x,i)=>mix(x,SLOT[l+1][i],q)),sg=Math.sign(k),bob=calm?0:Math.sin(now/4600*6.283+1.37*j);
+  let s={x:vw/2+sg*v[0]*u,y:hr.top+hr.height*(vw<820?.4:.5-78*u/hr.height)+(v[1]-(.5*bob+.5)*9)*u,h:v[2]*u,rz:sg*v[3]+.4*bob,ry:sg*v[4],z:-a*34*u,op:clamp((3.9-a)/.6)};
+  if(j===target){
+   const lerp=(b,e)=>{const m=-(Math.cos(Math.PI*e)-1)/2;for(const key in s)s[key]=mix(s[key],b[key],m)};
+   if(p1>0){const r=$('#slot').getBoundingClientRect();lerp({x:r.left+r.width/2,y:r.top+r.height/2,h:r.height,rz:14,ry,z:0,op:1},p1)}
+   if(p3>0){const r=document.querySelectorAll('.card img')[fi].getBoundingClientRect();lerp({x:r.left+r.width/2,y:r.top+r.height/2,h:r.height,rz:0,ry:Math.round(ry/360)*360,z:0,op:1},p3)}
+  }else s.op*=1-clamp(1.6*p1);
+  place(o,mod(j),s)});
+ R.render(scene,cam)}
+requestAnimationFrame(frame);
+</script>
+</body></html>
